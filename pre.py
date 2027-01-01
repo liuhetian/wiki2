@@ -57,7 +57,12 @@ def whens(html):
     return "".join(out) + html[at:]
 
 
+# 行内密文：<code>age:…</code> 是给人在网页上解锁的，AI 读不了，副本里换成【已加密】
+SEALED = re.compile(r"<code>\s*age:YWdlLWVuY3J5cHRpb24ub3JnL3Yx[A-Za-z0-9+/=]*\s*</code>")
+
+
 def preprocess(html, output):
     html = LIGHTBOX.sub(r"\1", html)
     html = MERMAID.sub('<pre><code class="language-mermaid">', html)
+    html = SEALED.sub("【已加密】", html)
     return FIELD.sub(field, whens(html))

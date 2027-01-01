@@ -4,7 +4,7 @@
        这里只给有图的页面先引入 vendor/glightbox/ 里的那份（3.3.1），它就不出网了。
    四、mermaid 同理：主题见到 .mermaid 且 mermaid 没定义时去国外 CDN 拉，这里只给有图的页面引入本地那份和它的样式，外加点图放大的 zoom.js。
    五、填空：正文里有输入框的页面才引入 vendor/fill.js，复制时把读者填的值换进去。
-   三、私密内容：正文里链到 .age 文件的页面才引入 vendor/age-init.js，它把链接换成一把锁，点开输口令解锁。 #}
+   三、私密内容：正文里有行内密文（`age:…`）或链到 .age 文件的页面才引入 vendor/age-init.js，它把它们换成一把锁，点开输口令解锁。 #}
 {% extends "base.html" %}
 
 {% block extrahead %}
@@ -43,7 +43,7 @@
   {% if page and ('<input' in page.content or '<textarea' in page.content or '<select' in page.content) %}
     <script src="{{ 'vendor/fill.js' | url }}"></script>
   {% endif %}
-  {% if page and ('.age"' in page.content or '.age#' in page.content) %}
+  {% if page and ('.age"' in page.content or '.age#' in page.content or 'age:YWdl' in page.content) %}
     <script src="{{ 'vendor/age-init.js' | url }}"></script>
   {% endif %}
 {% endblock %}
