@@ -2,4 +2,4 @@
 
 自己写的：行业洞察、想法，还有一件事要什么、怎么解的。
 
-- [建站](site/index.md) —— 这个 wiki 自己是怎么建的：部署、人和 AI 共享、skill 支持
+- [建站](site/index.md) —— 这个 wiki 自己是怎么建的：部署、人和 AI 共享、skill 支持、Agent 分布式写作
