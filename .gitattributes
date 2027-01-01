@@ -32,3 +32,6 @@ docs/vendor/three/** filter=lfs diff=lfs merge=lfs -text
 *.skel filter=lfs diff=lfs merge=lfs -text
 docs/posts/domains/transformation/2d-character-animation/assets/*/data.json filter=lfs diff=lfs merge=lfs -text
 docs/posts/domains/generation/character-rigging/assets/cat.html filter=lfs diff=lfs merge=lfs -text
+# Gallery 里 build 出来的成品：打包后的脚本
+docs/gallery/**/assets/**/*.js filter=lfs diff=lfs merge=lfs -text
+docs/vendor/r3f/** filter=lfs diff=lfs merge=lfs -text

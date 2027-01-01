@@ -28,8 +28,8 @@ PPT Master 把文档、网址、表格或者一个题目做成 PPT，而且是�
 
 ## 数据在 Gallery { #data }
 
-- [PPT 视觉风格](https://wiki.liuhetian.work/gallery/images/ppt-master/index.md#visual-styles) —— 18 种，deck 长什么样：形状语言、装饰密度、留白、字体性格、质感，不带色值；规划 deck 第四项从这里挑
-- [PPT 配图画风](https://wiki.liuhetian.work/gallery/images/ppt-master/index.md#renderings) —— 20 种，配图怎么画，每种一张对比图和一段能直接贴进 prompt 的画风段落
-- [PPT 配图版型](https://wiki.liuhetian.work/gallery/layouts/deck-image-types/index.md) —— 11 种局部信息图的构图骨架：对比、循环、流程图、漏斗、矩阵、时间线……每种一张对比图
+- [PPT 视觉风格](../../../gallery/images/ppt-master/index.md#visual-styles) —— 18 种，deck 长什么样：形状语言、装饰密度、留白、字体性格、质感，不带色值；规划 deck 第四项从这里挑
+- [PPT 配图画风](../../../gallery/images/ppt-master/index.md#renderings) —— 20 种，配图怎么画，每种一张对比图和一段能直接贴进 prompt 的画风段落
+- [PPT 配图版型](../../../gallery/layouts/deck-image-types/index.md) —— 11 种局部信息图的构图骨架：对比、循环、流程图、漏斗、矩阵、时间线……每种一张对比图
 
 [^来源]: [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)

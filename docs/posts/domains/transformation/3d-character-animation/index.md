@@ -49,13 +49,13 @@ description: "三维角色动画（3D character animation）：给绑好关节�
 
 ## 程序化动画：小橘猫 { #routes }
 
-**关节角是时间和状态的函数，每帧现算，不存片段。** 演示、prompt 和完整源码在 Gallery 的[小橘猫](https://wiki.liuhetian.work/gallery/models/orange-cat.md)。
+**关节角是时间和状态的函数，每帧现算，不存片段。** 演示、prompt 和完整源码在 Gallery 的[小橘猫](../../../../gallery/models/orange-cat.md)。
 
-<iframe src="https://wiki.liuhetian.work/gallery/models/assets/orange-cat/index.html"
+<iframe src="/gallery/models/assets/orange-cat/index.html"
         style="width:100%;height:560px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="小橘猫：程序化动画的三维模型"></iframe>
 
-[单独打开小橘猫演示](https://wiki.liuhetian.work/gallery/models/assets/orange-cat/index.html){ target="_blank" rel="noopener" }
+[单独打开小橘猫演示](../../../../gallery/models/assets/orange-cat/index.html){ target="_blank" rel="noopener" }
 
 骨架就是 `Group` 的父子层级，每个能动的地方放一个空 `Group` 当关节：
 
@@ -81,9 +81,9 @@ root
 
 ## 腿部 IK 与程序化步态：绵羊 { #locomotion }
 
-**动画不给关节角度，只给脚该踩在哪，两骨骼 IK 用余弦定理反算髋和膝。** 羊从一开始按「要走路」建，四条腿各两节。演示在 Gallery 的[低多边形绵羊](https://wiki.liuhetian.work/gallery/models/sheep.md)，转到侧面看四条腿的先后和膝盖朝向最清楚，底部能切另外三种动作。
+**动画不给关节角度，只给脚该踩在哪，两骨骼 IK 用余弦定理反算髋和膝。** 羊从一开始按「要走路」建，四条腿各两节。演示在 Gallery 的[低多边形绵羊](../../../../gallery/models/sheep.md)，转到侧面看四条腿的先后和膝盖朝向最清楚，底部能切另外三种动作。
 
-<iframe src="https://wiki.liuhetian.work/gallery/models/assets/ranch-models/index.html?m=sheep&a=Walk"
+<iframe src="/gallery/models/assets/ranch-models/index.html?m=sheep&a=Walk"
         style="width:100%;height:480px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="一只绵羊原地行走：两节腿、两骨骼 IK 与侧向序列步态"></iframe>
 
@@ -120,17 +120,17 @@ root
 
 ## 放在一起：微缩牧场 { #ranch }
 
-**36×36 的草地上 11 只羊各自吃草、发呆、走路或跳。** 点一只羊切四种动画、旋转、复制、删除，也能直接拖着走；手机上单指旋转、双指缩放。演示、整段 prompt 和完整源码在 Gallery 的[低多边形 3D 牧场](https://wiki.liuhetian.work/gallery/games/lowpoly-ranch.md)。
+**36×36 的草地上 11 只羊各自吃草、发呆、走路或跳。** 点一只羊切四种动画、旋转、复制、删除，也能直接拖着走；手机上单指旋转、双指缩放。演示、整段 prompt 和完整源码在 Gallery 的[低多边形 3D 牧场](../../../../gallery/games/lowpoly-ranch.md)。
 
-<iframe src="https://wiki.liuhetian.work/gallery/games/assets/lowpoly-ranch/index.html"
+<iframe src="/gallery/games/assets/lowpoly-ranch/index.html"
         style="width:100%;height:640px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="微缩牧场：程序化绵羊、四种动画与拖动交互"></iframe>
 
-[单独打开牧场演示](https://wiki.liuhetian.work/gallery/games/assets/lowpoly-ranch/index.html){ target="_blank" rel="noopener" }
+[单独打开牧场演示](../../../../gallery/games/assets/lowpoly-ranch/index.html){ target="_blank" rel="noopener" }
 
-羊毛和树怎么拼见[三维生成](../../generation/3d-generation/index.md#cost)。树在 13 棵里轮换，演示在 Gallery 的[低多边形树](https://wiki.liuhetian.work/gallery/models/tree.md)：
+羊毛和树怎么拼见[三维生成](../../generation/3d-generation/index.md#cost)。树在 13 棵里轮换，演示在 Gallery 的[低多边形树](../../../../gallery/models/tree.md)：
 
-<iframe src="https://wiki.liuhetian.work/gallery/models/assets/ranch-models/index.html?m=tree"
+<iframe src="/gallery/models/assets/ranch-models/index.html?m=tree"
         style="width:100%;height:440px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="牧场里的低多边形树：七棱圆台树干与鼓包的树冠"></iframe>
 
@@ -173,7 +173,7 @@ root
 
 ## 演示源码与实测 { #sources }
 
-三个演示只在 Gallery 存一份，本页的演示和代码摘录都引用那里：[小橘猫](https://wiki.liuhetian.work/gallery/models/orange-cat.md#source)、[低多边形 3D 牧场](https://wiki.liuhetian.work/gallery/games/lowpoly-ranch.md#source)，完整源码折叠在各自页尾。六个脚本和原项目一字不差；两个入口页只把脚本加载方式换成本站 `/vendor` 的 three.js，猫的入口页另从牧场目录加载共用的 `controls.js`。
+三个演示只在 Gallery 存一份，本页的演示和代码摘录都引用那里：[小橘猫](../../../../gallery/models/orange-cat.md#source)、[低多边形 3D 牧场](../../../../gallery/games/lowpoly-ranch.md#source)，完整源码折叠在各自页尾。六个脚本和原项目一字不差；两个入口页只把脚本加载方式换成本站 `/vendor` 的 three.js，猫的入口页另从牧场目录加载共用的 `controls.js`。
 
 !!! warning "three.js r170 的代码跑在 r185 上改了两处"
 

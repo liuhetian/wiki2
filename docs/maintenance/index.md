@@ -9,5 +9,6 @@ weight: 100
 - [待办](todo.md) —— 想做还没做的
 - [文章](posts/index.md) —— 文章各篇的维护记录
 - [项目](projects/index.md) —— 项目各页的维护记录
+- [Gallery](gallery/index.md) —— Gallery 各分区的维护记录
 - [Skills](skills/index.md) —— 各个 skill 的维护记录
 - [收藏夹](bookmarks/index.md) —— 收藏夹各页的维护记录

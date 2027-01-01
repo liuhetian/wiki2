@@ -15,7 +15,7 @@ description: "手绘风格出图·IP 形象设计：按策略、角色、视觉�
 
 ## 18 张卡 { #cards }
 
-卡号是这套手册自己的编号（IP-01–IP-18），和版式库的 IP-001–IP-013 不是一回事。标了版式的卡，取那条[IP 设计版式](https://wiki.liuhetian.work/gallery/layouts/ip-characters.md)的原文当 prompt 主体，再接主题、画风和主题色；没标的，把下面的卡片内容和画面构成写成 prompt。
+卡号是这套手册自己的编号（IP-01–IP-18），和版式库的 IP-001–IP-013 不是一回事。标了版式的卡，取那条[IP 设计版式](../../../gallery/layouts/ip-characters.md)的原文当 prompt 主体，再接主题、画风和主题色；没标的，把下面的卡片内容和画面构成写成 prompt。
 
 | 层 | 卡 | 解决什么 | 版式 |
 |---|---|---|---|

@@ -5,7 +5,7 @@ description: "给 PPT 或幻灯片写 AI 配图 prompt、出配图时用：一�
 
 # 生成配图
 
-把 deck 里每张要 AI 生成的图写成一条 prompt，让同一套 deck 的图看起来是一家人，图里的字也不跟页面上的可编辑文字抢活。画风从 Gallery 的 [PPT 配图画风](https://wiki.liuhetian.work/gallery/images/ppt-master/index.md#renderings)挑，局部信息图的构图从 [PPT 配图版型](https://wiki.liuhetian.work/gallery/layouts/deck-image-types/index.md)挑，配色用[规划 deck](strategist.md#color) 定好的那套。
+把 deck 里每张要 AI 生成的图写成一条 prompt，让同一套 deck 的图看起来是一家人，图里的字也不跟页面上的可编辑文字抢活。画风从 Gallery 的 [PPT 配图画风](../../../gallery/images/ppt-master/index.md#renderings)挑，局部信息图的构图从 [PPT 配图版型](../../../gallery/layouts/deck-image-types/index.md)挑，配色用[规划 deck](strategist.md#color) 定好的那套。
 
 默认只写 prompt。用户说「出图」，用 [agent-io 的生成、编辑图片](../../base/agent-io/reference/image.md)去画：prompt 里的画幅照样写像素，接口的 `size` 写成对应的比例（1280×720 写 `16:9`）。
 
@@ -33,7 +33,7 @@ description: "给 PPT 或幻灯片写 AI 配图 prompt、出配图时用：一�
 
 ## 挑画风 { #pick-rendering }
 
-先想清楚这套 deck 的配图要干什么、视觉风格是哪种，再去[画风目录](https://wiki.liuhetian.work/gallery/images/ppt-master/index.md#renderings)里比。话题、行业关键词不决定整套 deck 的画风，也不会把一个具名的真实对象变成 AI 生成图；视觉风格的配套画风只是一个候选，不是默认答案。
+先想清楚这套 deck 的配图要干什么、视觉风格是哪种，再去[画风目录](../../../gallery/images/ppt-master/index.md#renderings)里比。话题、行业关键词不决定整套 deck 的画风，也不会把一个具名的真实对象变成 AI 生成图；视觉风格的配套画风只是一个候选，不是默认答案。
 
 | 维度 | 拿什么比 |
 |---|---|

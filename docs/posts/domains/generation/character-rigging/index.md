@@ -97,9 +97,9 @@ description: "角色绑定（2D character rigging）：给一段描述或一张�
 
 ## 矢量代码 { #vector }
 
-鹈鹕：形状、关节、动画都是一段文本，AI 一口气写出来。演示、prompt 和完整源码在 Gallery 的[鹈鹕骑自行车](https://wiki.liuhetian.work/gallery/animation/pelican-bicycle.md)。
+鹈鹕：形状、关节、动画都是一段文本，AI 一口气写出来。演示、prompt 和完整源码在 Gallery 的[鹈鹕骑自行车](../../../../gallery/animation/pelican-bicycle.md)。
 
-<iframe src="https://wiki.liuhetian.work/gallery/animation/assets/pelican-bicycle.html"
+<iframe src="/gallery/animation/assets/pelican-bicycle.html"
         style="width:100%;height:640px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="鹈鹕骑自行车：纯 SVG 绘制、脚本驱动的二维动画"></iframe>
 
@@ -119,7 +119,7 @@ description: "角色绑定（2D character rigging）：给一段描述或一张�
 
 ## 逐帧画 { #sprites }
 
-本站的例子在 Gallery 的 [3D 像素幸存者](https://wiki.liuhetian.work/gallery/games/terrace-survivors.md#faq-sprites)：8 个方向乘 5 个动作的像素图集，用代码画出来。
+本站的例子在 Gallery 的 [3D 像素幸存者](../../../../gallery/games/terrace-survivors.md#sprites)：8 个方向乘 5 个动作的像素图集，用代码画出来。
 
 ## 来源存档 { #sources }
 

@@ -109,9 +109,9 @@ AI 拿到一张参考图时，按下面四步做：
 
 两者的区别就在第 1 维：复刻要把主体写得越具体越好；提风格则要把主体删掉，只留 2–7 维。用之前先想清楚自己要哪种，不然反推出来的 prompt 会带着原图的鹤、木屋、潮玩，套不到别的主题上。
 
-只提风格的效果，看 [Gallery · 二次元平面设计风格](https://wiki.liuhetian.work/gallery/images/linux-do-style/gallery-anime-graphic-design.md) —— 12 组二次元风格 prompt，各配两张测试图；原帖作者只提风格、主体留占位符的 15 维反推提示词，在[原帖正文存档](https://wiki.liuhetian.work/gallery/images/linux-do-style/assets/original-post.md)的「怎样写出自己想要的没有的风格」一节。
+只提风格的效果，看 [Gallery · 二次元平面设计风格](../../../../gallery/images/linux-do-style/gallery-anime-graphic-design.md) —— 12 组二次元风格 prompt，各配两张测试图；原帖作者只提风格、主体留占位符的 15 维反推提示词，在[原帖正文存档](https://wiki.liuhetian.work/gallery/images/linux-do-style/assets/original-post.md)的「怎样写出自己想要的没有的风格」一节。
 
-更大的图库在 [Gallery](https://wiki.liuhetian.work/gallery/images/index.md)：7 大类、163 条 GPT Image 2 的中文 prompt，每条都配原图。同一个上游仓库里还有一个反推 skill，收成了本页的完整版[从图反推 prompt](../get-prompt-from-image/index.md)，可以跟七维拆解对照着看。
+更大的图库在 [Gallery](../../../../gallery/images/index.md)：7 大类、163 条 GPT Image 2 的中文 prompt，每条都配原图。同一个上游仓库里还有一个反推 skill，收成了本页的完整版[从图反推 prompt](../get-prompt-from-image/index.md)，可以跟七维拆解对照着看。
 
 ## 还没验证的
 

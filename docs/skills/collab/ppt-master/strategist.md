@@ -80,7 +80,7 @@ description: "动手做一套 PPT、幻灯片或课件之前用：先答六个�
 两层各选一个，互相独立，任何组合都行：
 
 - **沟通模式 = 怎么讲**：金字塔、叙事、教学、展演、简报五种论证骨架，见[沟通模式](modes/index.md)
-- **视觉风格 = 长什么样**：形状语言、装饰密度、留白节奏、字体性格、质感层次，18 种，见 Gallery 的 [PPT 视觉风格](https://wiki.liuhetian.work/gallery/images/ppt-master/index.md#visual-styles)
+- **视觉风格 = 长什么样**：形状语言、装饰密度、留白节奏、字体性格、质感层次，18 种，见 Gallery 的 [PPT 视觉风格](../../../gallery/images/ppt-master/index.md#visual-styles)
 
 **先想整体方案，再去目录里找依据**：从契约和素材出发，写出三个完整、贴合这个项目的方案，再去两份目录里找对应的条目。
 

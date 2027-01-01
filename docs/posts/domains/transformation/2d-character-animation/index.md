@@ -37,7 +37,7 @@ description: "二维角色动画（2D character animation）：给角色素材�
 | 实时生成式说话头像，见 [Mynah](https://wiki.liuhetian.work/projects/mynah/index.md) | talking head generation | 从语音逐帧生成新画面；本页只驱动预制素材 |
 | AI 伙伴与角色对话，见 [Eidolon-SC](https://wiki.liuhetian.work/projects/eidolon-sc/index.md) | AI companion | 决定角色说什么、记得什么；它只把情绪和说话状态交给动画层 |
 | [三维角色动画](../3d-character-animation/index.md) | 3D character animation | 有空间几何、相机和材质，视角自由；那页把 Spine 的骨骼、权重、IK 和三维概念对成了表 |
-| 序列帧放进三维场景，见 [3D 像素幸存者](https://wiki.liuhetian.work/gallery/games/terrace-survivors.md#faq-sprites) | billboard sprite、8-direction sprite、HD-2D | 是三维场景里的渲染方式，角色本身还是选帧 |
+| 序列帧放进三维场景，见 [3D 像素幸存者](../../../../gallery/games/terrace-survivors.md#sprites) | billboard sprite、8-direction sprite、HD-2D | 是三维场景里的渲染方式，角色本身还是选帧 |
 | [视频合成](../video-compositing/index.md) | video compositing | 把已渲染的角色放进别的画面 |
 
 ## 四条路线 { #routes }
@@ -53,7 +53,7 @@ description: "二维角色动画（2D character animation）：给角色素材�
 
 === "序列帧"
 
-    本站的例子在 Gallery 的 [3D 像素幸存者](https://wiki.liuhetian.work/gallery/games/terrace-survivors.md#faq-sprites)：每个角色是一张 8 个方向乘 5 个动作的图集，画在始终朝向镜头的面片上。
+    本站的例子在 Gallery 的 [3D 像素幸存者](../../../../gallery/games/terrace-survivors.md#sprites)：每个角色是一张 8 个方向乘 5 个动作的图集，画在始终朝向镜头的面片上。
 
 === "Spine 骨骼动画"
 
@@ -86,9 +86,9 @@ description: "二维角色动画（2D character animation）：给角色素材�
 
 === "矢量程序化"
 
-    鹈鹕是一句话 prompt 让 AI 写出来的，演示和源码在 Gallery 的[鹈鹕骑自行车](https://wiki.liuhetian.work/gallery/animation/pelican-bicycle.md)。
+    鹈鹕是一句话 prompt 让 AI 写出来的，演示和源码在 Gallery 的[鹈鹕骑自行车](../../../../gallery/animation/pelican-bicycle.md)。
 
-    <iframe src="https://wiki.liuhetian.work/gallery/animation/assets/pelican-bicycle.html"
+    <iframe src="/gallery/animation/assets/pelican-bicycle.html"
             style="width:100%;height:640px;border:1px solid #8884;border-radius:10px"
             loading="lazy" title="鹈鹕骑自行车：纯 SVG 绘制、脚本驱动的二维动画"></iframe>
 
@@ -193,7 +193,7 @@ description: "二维角色动画（2D character animation）：给角色素材�
 - **Live2D 播放器**：模型、贴图和[运行库](https://wiki.liuhetian.work/vendor/live2d/SOURCE.json)都本站托管；参数直接送入 Cubism Core，动作读作者的 `motion3.json`
 - **离开视口就停绘**：iframe 离开视口或标签页隐藏时停，回来不覆盖手动暂停；暂停时改进度、表情、取景只重绘一帧
 - **Live2D 只做了数据验证**：[验证脚本](assets/check-live2d.cjs)用实际 Core 检查了 671 个动作姿势、64 个参数端点和 4 个表情，没做浏览器图像验收
-- **鹈鹕**：完整源码折叠在 Gallery 的[鹈鹕骑自行车](https://wiki.liuhetian.work/gallery/animation/pelican-bicycle.md#source)
+- **鹈鹕**：成品和做法在 Gallery 的[鹈鹕骑自行车](../../../../gallery/animation/pelican-bicycle.md#source)
 - **来源与校验**：[素材来源与 SHA-256](assets/sources.json)记录 Alice、真乃和角色绑定那页橘猫的来源与转换；Spine 运行库的[来源记录](https://wiki.liuhetian.work/vendor/spine-3.6/SOURCE.txt)和[许可证](https://wiki.liuhetian.work/vendor/spine-3.6/LICENSE)随文件保留
 
 ??? abstract "Alice 演示入口源码"

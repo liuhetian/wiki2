@@ -6,7 +6,7 @@ bundle: pulp-poster.tar.gz
 
 # 旧刊物海报
 
-把一张照片重构成 2:3 竖版的九十年代旧刊物电影海报：一种高饱和色平涂铺满背景，主体压成高反差的硬边形状，一端横一行金黄色的粗重压缩大写标题，脚下一块描述场景的密排小字，全幅盖着旧纸颗粒和磨损，整张不超过四种颜色。它不是滤镜——先读图，按有没有要认出来的脸选主体怎么处理，再编成生图 prompt。白天、夜景的照片都行。样片和一次实测的 prompt 在 Gallery 的[旧刊物海报](https://wiki.liuhetian.work/gallery/images/collected/gallery-pulp-posters.md)。
+把一张照片重构成 2:3 竖版的九十年代旧刊物电影海报：一种高饱和色平涂铺满背景，主体压成高反差的硬边形状，一端横一行金黄色的粗重压缩大写标题，脚下一块描述场景的密排小字，全幅盖着旧纸颗粒和磨损，整张不超过四种颜色。它不是滤镜——先读图，按有没有要认出来的脸选主体怎么处理，再编成生图 prompt。白天、夜景的照片都行。样片和一次实测的 prompt 在 Gallery 的[旧刊物海报](../../../gallery/images/collected/gallery-pulp-posters.md)。
 
 用户给了照片、要做成这种海报，就照下面的[流程](#workflow)走，生图调[生成、编辑图片](../../base/agent-io/reference/image.md)的编辑接口。
 
@@ -237,4 +237,4 @@ bundle: pulp-poster.tar.gz
 | 出现真片名或真人名 | 换成用户的用词重跑——这是硬失败，不是风格问题 |
 | 边带漂了或出渐变（宽银幕、斜切） | 别较劲：按宽比例出图，到编辑器里合成边带 |
 
-小字只是个别字母拼错、整块读起来仍是铅字，不算失败，别把这一次修正花在它上面——[实测](https://wiki.liuhetian.work/gallery/images/collected/gallery-pulp-posters.md#test)时专门修过，错字只少了一个。
+小字只是个别字母拼错、整块读起来仍是铅字，不算失败，别把这一次修正花在它上面——[实测](../../../gallery/images/collected/gallery-pulp-posters.md#test)时专门修过，错字只少了一个。

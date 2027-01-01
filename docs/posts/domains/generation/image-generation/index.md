@@ -23,7 +23,7 @@ gpt image 出的图味道太重，和实拍并排一眼能看出来；交给 nan
 
 ## 重绘：gpt image 味道过重 { #redraw }
 
-左边是 gpt image 照着实拍姿势出的 [SEOA](https://wiki.liuhetian.work/gallery/personas/seoa.md) 9 张，右边是对应的实拍原图，位置一一对应：
+左边是 gpt image 照着实拍姿势出的 [SEOA](../../../../gallery/personas/seoa.md) 9 张，右边是对应的实拍原图，位置一一对应：
 
 <figure markdown>
 ![左 gpt image 出的 SEOA 9 张，右对应的实拍原图，姿势一一对应](assets/seoa-vs-reference.webp)

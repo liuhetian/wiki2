@@ -22,6 +22,7 @@ description: "在这个 wiki 新建或修改任何页面前读：步骤、内容
 1. 外面的东西，一句话能说清它是什么？→ 收藏夹。拿来就用的 prompt 进 `bookmarks/prompts/`，网站和工具进 `bookmarks/sites/`，官方文档进 `bookmarks/docs/`，别人的项目进 `bookmarks/projects/`
 2. 给 AI 照着做的说明？→ Skills，`skills/<英文名>/`
 3. 自己做的东西：一个软件、一个服务、一个独立的站？→ 项目，`projects/`，一个一页
+    - 做出来能看能玩的成品（小游戏、网页效果、图）→ Gallery，`gallery/`，写法见[成品和 demo](#demo)
 4. 其余自己写的：行业洞察、想法，或者一件事要什么、怎么解的 → 文章，`posts/`
 5. 什么时候定的、从哪来、实测过什么、做到哪一步 → 维护，不单独成文，跟着上面四类的页面走
 
@@ -129,7 +130,14 @@ skills/<英文名>/
 | prompt 里要读者先填的空 | `<input placeholder="提示">`、`<textarea>`、`<select>` 写进句子；同一个变量几处用，`name` 相同；必填加 `required`。只在收藏 prompt 里用 |
 | prompt 里一大段只在某种选择下才要 | `<div data-when="名=值" markdown>` 或 `<div data-when="名" markdown>`（那个框填了才要）。块放顶层，不嵌套，条件里的控件要写 `name`。能用一句「如果……就……」说清的写成句子，不做分支 |
 
-还没有的：公式渲染、图表、交互 demo 用的运行时。要用先说。
+还没有的：公式渲染。要用先说。
+
+## 成品和 demo { #demo }
+
+- **只放 build 出来的结果**：一个目录，里面是入口 `index.html` 和它的资源，资源用相对路径。用什么框架、怎么构建不限，不要求写成免构建的形式
+- **源码不摊开放**：整个工程打成一个 `source.tar.gz` 放在成品目录里，正文给一个下载链接。要给人看的提示词单独存成 `prompt.txt`，用片段引进正文
+- **一个成品一页**：能看能玩的成品（iframe 嵌入，旁边放「单独打开」的普通链接，AI 看不到 iframe 里的东西）、提示词、一两句做法、下载链接
+- **放 Gallery**：`gallery/<分区>/<名字>.md`，成品在 `gallery/<分区>/assets/<名字>/`
 
 mermaid 的坑：
 

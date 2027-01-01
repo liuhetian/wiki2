@@ -56,13 +56,13 @@ description: "三维生成（3D generation）：给一段描述或一张参考�
 
 代码拼的例子，照一张像素画拼出来的小橘猫：
 
-<iframe src="https://wiki.liuhetian.work/gallery/models/assets/orange-cat/index.html"
+<iframe src="/gallery/models/assets/orange-cat/index.html"
         style="width:100%;height:560px;border:1px solid #8884;border-radius:10px"
         loading="lazy" title="小橘猫：程序化建模的三维模型"></iframe>
 
-[单独打开小橘猫演示](https://wiki.liuhetian.work/gallery/models/assets/orange-cat/index.html){ target="_blank" rel="noopener" }
+[单独打开小橘猫演示](../../../../gallery/models/assets/orange-cat/index.html){ target="_blank" rel="noopener" }
 
-拖动旋转，滚轮或双指缩放。演示、prompt 和完整源码收在 Gallery 的[小橘猫](https://wiki.liuhetian.work/gallery/models/orange-cat.md)。
+拖动旋转，滚轮或双指缩放。演示、prompt 和完整源码收在 Gallery 的[小橘猫](../../../../gallery/models/orange-cat.md)。
 
 ## 怎么选 { #choose }
 
@@ -79,11 +79,11 @@ description: "三维生成（3D generation）：给一段描述或一张参考�
 
 | | 怎么拼 | 代码 | 网格 / 三角面 | AI 用时 |
 |---|---|---|---|---|
-| [小橘猫](https://wiki.liuhetian.work/gallery/models/orange-cat.md)（照像素画） | 变形椭球拼全身，大块花纹按面的朝向涂色，细条纹另贴扁椭球笔触 | `cat.js` 442 行，含挥手、眨眼、摇尾 | 21 / 8276 | 约 10 分钟 |
-| [一只绵羊](https://wiki.liuhetian.work/gallery/models/sheep.md) | 34 个小毛团铺在椭球上合成羊毛；脖子、头、耳朵、尾巴和四条两节腿各是一块，挂在关节上 | 建模约 270 行；`sheep.js` 另外约 430 行是四种动画、腿部 IK 和行走 | 15 / 4530 | 算在整片牧场里 |
-| [一棵树](https://wiki.liuhetian.work/gallery/models/tree.md) | 一根七棱圆台当树干，4–5 团顶点随机鼓包的二十面体当树冠 | 约 45 行 | 5–6 / 348–428 | 算在整片牧场里 |
-| [整片牧场](https://wiki.liuhetian.work/gallery/games/lowpoly-ranch.md) | 一个高度函数出草地、河道和小路，再摆 13 棵树、20 块石头、近 9000 片草叶和 11 只羊 | 4 个脚本约 2000 行，含相机、交互和面板 | 267 / 约 10.7 万 | 约 30 分钟 |
-| [修路小镇](https://wiki.liuhetian.work/gallery/games/duck-road.md)（照小红书视频） | 方块、圆柱、球和三棱柱拼房子、云朵树、压路机和小鸭，波点、格纹、毛线纹在着色器里画；店名和信号灯图标是 canvas 现画的；街按 64 单位一块往前生成、身后销毁 | 18 个模块 2831 行，含无限延伸、鸭群剧情、后处理和音效 | 跟随视角每帧 187 次 draw call / 约 26 万 | 约 45 分钟 |
+| [小橘猫](../../../../gallery/models/orange-cat.md)（照像素画） | 变形椭球拼全身，大块花纹按面的朝向涂色，细条纹另贴扁椭球笔触 | `cat.js` 442 行，含挥手、眨眼、摇尾 | 21 / 8276 | 约 10 分钟 |
+| [一只绵羊](../../../../gallery/models/sheep.md) | 34 个小毛团铺在椭球上合成羊毛；脖子、头、耳朵、尾巴和四条两节腿各是一块，挂在关节上 | 建模约 270 行；`sheep.js` 另外约 430 行是四种动画、腿部 IK 和行走 | 15 / 4530 | 算在整片牧场里 |
+| [一棵树](../../../../gallery/models/tree.md) | 一根七棱圆台当树干，4–5 团顶点随机鼓包的二十面体当树冠 | 约 45 行 | 5–6 / 348–428 | 算在整片牧场里 |
+| [整片牧场](../../../../gallery/games/lowpoly-ranch.md) | 一个高度函数出草地、河道和小路，再摆 13 棵树、20 块石头、近 9000 片草叶和 11 只羊 | 4 个脚本约 2000 行，含相机、交互和面板 | 267 / 约 10.7 万 | 约 30 分钟 |
+| [修路小镇](../../../../gallery/games/duck-road.md)（照小红书视频） | 方块、圆柱、球和三棱柱拼房子、云朵树、压路机和小鸭，波点、格纹、毛线纹在着色器里画；店名和信号灯图标是 canvas 现画的；街按 64 单位一块往前生成、身后销毁 | 18 个模块 2831 行，含无限延伸、鸭群剧情、后处理和音效 | 跟随视角每帧 187 次 draw call / 约 26 万 | 约 45 分钟 |
 
 生成快：一只猫约 5–8 ms，一只羊约 1.2 ms，软件渲染下量的，只看量级
 
@@ -94,7 +94,7 @@ description: "三维生成（3D generation）：给一段描述或一张参考�
 只用一种基本体：细分过的二十面体单位球。每个部件给位置、三轴缩放、旋转和一个可选的变形函数。
 
 <figure markdown>
-![参考图：举爪挥手的像素画小橘猫](https://wiki.liuhetian.work/gallery/models/assets/orange-cat/cat-reference.png){ width="300" }
+![参考图：举爪挥手的像素画小橘猫](../../../../gallery/models/assets/orange-cat/cat-reference.png){ width="300" }
 <figcaption>小橘猫的参考图（用户提供的像素画）</figcaption>
 </figure>
 
