@@ -42,7 +42,7 @@ jobs:
           Tencent_SecretId: ${{ secrets.TENCENT_SECRET_ID }}
           Tencent_SecretKey: ${{ secrets.TENCENT_SECRET_KEY }}
         run: |
-          git clone -q --depth 1 --branch v3.1.4 https://github.com/acmesh-official/acme.sh.git /tmp/acme.sh
+          git clone -q --depth 1 --branch 3.1.4 https://github.com/acmesh-official/acme.sh.git /tmp/acme.sh
           args="-d $DOMAIN"; for a in $ALIASES; do args="$args -d $a"; done
           ok=
           for i in 1 2 3; do
