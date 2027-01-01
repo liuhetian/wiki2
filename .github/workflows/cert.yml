@@ -36,6 +36,13 @@ jobs:
           echo "有效期 $total 天，还剩 $left 天"
           if [ "${{ inputs.force }}" = "true" ] || [ $(( left * 3 )) -lt "$total" ]; then echo "renew=yes" >> "$GITHUB_OUTPUT"; else echo "还早，这次不签"; fi
 
+      - name: 检查密钥
+        if: steps.left.outputs.renew == 'yes'
+        run: |
+          umask 077
+          printf 'COS_DOMAIN=%s\nCDN_ALIASES=%s\nCOS_SECRET_ID=%s\nCOS_SECRET_KEY=%s\n' "$DOMAIN" "$ALIASES" "${{ secrets.TENCENT_SECRET_ID }}" "${{ secrets.TENCENT_SECRET_KEY }}" > .env
+          python3 scripts/cdn.py check
+
       - name: 签发
         if: steps.left.outputs.renew == 'yes'
         env:
@@ -55,6 +62,4 @@ jobs:
       - name: 推给 CDN
         if: steps.left.outputs.renew == 'yes'
         run: |
-          umask 077
-          printf 'COS_DOMAIN=%s\nCDN_ALIASES=%s\nCOS_SECRET_ID=%s\nCOS_SECRET_KEY=%s\n' "$DOMAIN" "$ALIASES" "${{ secrets.TENCENT_SECRET_ID }}" "${{ secrets.TENCENT_SECRET_KEY }}" > .env
           python3 scripts/cdn.py cert "/tmp/acme/${DOMAIN}_ecc/fullchain.cer" "/tmp/acme/${DOMAIN}_ecc/${DOMAIN}.key"
