@@ -1,5 +1,5 @@
 [project]
-site_url = "https://www.example.com/"
+site_url = "https://liuhetian.wiki/"
 site_name = "Wiki"
 site_description = "同一份 markdown 发布两次：人看网页，AI 读 Markdown 副本。任何页面 /foo/ 的副本都在 /foo/index.md，副本里的相对链接直接可跟。"
 # site_description = "Your project description"

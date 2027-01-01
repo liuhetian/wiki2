@@ -3,3 +3,6 @@ site/
 .env
 .cache/
 __pycache__/
+site-deploy/
+.deploy.toml
+.cos.conf
