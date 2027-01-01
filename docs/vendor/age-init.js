@@ -136,7 +136,7 @@ pw0glpBLtnv1PHQt20HEreCWRSzNYaROwcnNt4BmLDv+xYoNEGWdfBmjrXjFPLYS
     document.querySelectorAll(".md-typeset code").forEach(code => {
       const token = code.textContent.trim();
       if (!TOKEN.test(token)) return;
-      const el = lock("🔒");
+      const el = lock("🔒 ••••••");
       items.push({ el, token });
       code.replaceWith(el);
     });

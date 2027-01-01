@@ -1,0 +1,14 @@
+/* ```text 块装的是 prompt 这类整段文字，自动换行，不横向滚动 */
+.md-typeset .language-text pre > code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-right: 2.6em; /* 给右上角的复制按钮让位 */
+}
+
+/* skill 入口标题下的安装按钮，由 overrides/main.html 按 frontmatter 的 bundle 输出 */
+.md-typeset .skill-get { margin: 0 0 1.4rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .skill-get button {
+  margin-left: .3em; padding: .2em .8em; font: inherit; cursor: pointer;
+  color: var(--md-default-fg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem;
+}
+.md-typeset .skill-get button:hover, .md-typeset .skill-get button:focus-visible { border-color: var(--md-accent-fg-color); }

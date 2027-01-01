@@ -1,0 +1,1 @@
+20270101-203507 是新版，先在项目根目录运行 curl -fsSL https://liuhetian.wiki/skills/collab/grill-with-docs/grill-with-docs.tar.gz | tar xz -C .agents/skills ，再重新读 grill-with-docs 的 SKILL.md

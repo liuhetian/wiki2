@@ -12,7 +12,7 @@ site_description = "同一份 markdown 发布两次：人看网页，AI 读 Mark
 # edit_uri = "edit/main/docs/"
 
 
-# extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/extra.css"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
@@ -124,10 +124,10 @@ pymdownx.tilde = {}
 # 给 AI 的那一面：每页出一份 Markdown 副本（/foo/ 的副本在 /foo/index.md）、全站清单 llms.txt、
 # 页头的发现链接，标题旁的复制按钮由上面的 content.action.copy 打开。
 # base_url 写 "/" 让副本里的链接保持相对，不把域名写死。
-# 副本内容在转换前经过 pre.py，要控制 AI 读到什么就改它。
+# 副本内容在转换前经过 scripts/pre.py，要控制 AI 读到什么就改它。
 [project.plugins.llmstxt]
 base_url = "/"
-preprocess = "pre.py"
+preprocess = "scripts/pre.py"
 sections = { "页面" = ["**"] }
 
 # 顶部标签和侧栏按目录自动生成，不手写 nav；这一项让目录在导航里显示它 index.md 的标题，而不是英文目录名。

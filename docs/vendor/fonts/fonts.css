@@ -1,0 +1,177 @@
+/* 本地字体：Maple Mono v7.9（github.com/subframe7536/maple-font，SIL OFL 1.1）。
+   替代 Material 默认的 fonts.googleapis.com 引用——该请求为渲染阻塞，境内常超时导致开屏白屏。
+   配套：mkdocs.yml 中 theme.font: false 关闭远程字体。
+
+   两套字形分工，靠 unicode-range 互补：
+   · maple-mono-latin-*  拉丁/希腊/西里尔/箭头/制表符 —— 官方 MapleMono-Woff2.zip 原封不动，每档 ~75KB
+   · maple-mono-cn-*     汉字/假名/中文标点/全角形 —— 官方只出 18MB 的 ttf，本站自己子集化到 ~1MB，
+                         并把汉字 advance 从 1200 压回 1000（原字体为了让一个汉字正好等于两个
+                         拉丁字符，在 1000 的标准字身框外左右各加了 100 留白，正文里字距明显发虚）。
+                         口径、收紧幅度与重建方式都见 scripts/build-fonts.py
+
+   ⚠ 两套的 font-weight 描述符必须逐档一一对应，写法也要一致（都写单值，别一边单值一边区间）。
+   踩过的坑：CN 起初写成 font-weight: 100 500 / 501 900 两条区间去兜六档拉丁单值，结果
+   Chromium 里只有 700 / 900 的汉字命中 CN，400（正文！）、300、500、600、800 全部掉回系统黑体。
+   原因是浏览器先按 (style, weight) 描述符选出唯一 face 再看 unicode-range：请求 400 时
+   "单值 400" 比"区间 100-500"匹配得更好，于是选中拉丁 face，发现它没有汉字字形后直接跳到
+   font-family 的下一个族（系统黑体），不会回落到同族里 unicode-range 覆盖汉字的那个 face。
+   描述符对齐后，同一 (style, weight) 下拉丁与 CN 成为一组，unicode-range 才真正互补。
+   汉字实体文件只有常规/粗两个（子集单档 1MB），300/400/500 都指常规，600/700/800 都指粗。
+   斜体两套都只出 400/700，请求 500/600/800 斜体时两边都会就近落到同一档，不会错配。
+
+   校验方式：构建后起本地 http，在页面里 await document.fonts.ready，再用 canvas 量墨迹宽度
+   （汉字 advance 收紧后与系统字体一样是 1.0em，光量 advance 已经分不出谁在渲染）：
+     c.font = '400 100px "Maple Mono"'; m = c.measureText('口');
+     ink = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;   // Maple Mono CN 是 75.7
+   同一段代码把 font 换成 sans-serif 得到系统字体的基线值，两者相等就说明没命中。
+   逐字重都要量 —— 这套 @font-face 最容易坏在某几档字重上，见上面的 ⚠。
+
+   Maple Mono 是等宽字体，本站有意让正文与代码同族（终端质感）。要把正文换回无衬线，
+   只改下面的 --md-text-font 一行即可，@font-face 不用动。
+   子集只含 GB2312 一级字 + 本站已用字：写到生僻字会回退系统字体，
+   届时重跑 scripts/build-fonts.py 把它收进来。 */
+
+/* theme.font: false 时 Material 不再注入这两个变量，此处补回，否则回退到系统字体栈 */
+:root {
+  --md-text-font: "Maple Mono";
+  --md-code-font: "Maple Mono";
+}
+
+/* ---------- 拉丁字形（官方 woff2，六档正体 + 两档斜体） ---------- */
+/* 刻意包含 U+2000-206F：—…“” 这类中英共用标点走拉丁版的半宽字形，
+   两个 em dash 首尾相接刚好拼成一条 1.2em 的通长横线，与改字体前（Inter）的观感一致。 */
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('files/maple-mono-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/maple-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('files/maple-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('files/maple-mono-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('files/maple-mono-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('files/maple-mono-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/maple-mono-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('files/maple-mono-latin-700-italic.woff2') format('woff2');
+  unicode-range: U+0000-024F,U+0250-02AF,U+02B0-02FF,U+0300-036F,U+0370-03FF,U+0400-04FF,U+1E00-1EFF,U+2000-206F,U+2070-209F,U+20A0-20CF,U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+2500-257F,U+2580-259F,U+25A0-25FF,U+2600-26FF,U+2700-27BF,U+FB00-FB4F,U+FE00-FE0F;
+}
+
+/* ---------- 汉字字形（本站子集，见 scripts/build-fonts.py） ---------- */
+/* 每一档都要和上面的拉丁档位一一对应 —— 原因见文件头的 ⚠。
+   unicode-range 只列子集里真有的区块：中文标点、假名、注音、汉字、全角形。
+   Ext-A/B（U+3400-4DBF / U+20000+）不列：源字体也没收，列进来只会让 𤡑 这类字
+   锁死在缺字的 CN 文件上，不如直接放它回退系统字体。 */
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('files/maple-mono-cn-400-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/maple-mono-cn-400-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('files/maple-mono-cn-400-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('files/maple-mono-cn-700-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('files/maple-mono-cn-700-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('files/maple-mono-cn-700-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+/* 中文斜体不出文件：CN 子集再乘一份就是 +2MB，<em> 里的汉字交给浏览器倾斜 */
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('files/maple-mono-cn-400-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('files/maple-mono-cn-700-normal.woff2') format('woff2');
+  unicode-range: U+3000-303F,U+3040-30FF,U+3100-312F,U+4E00-9FFF,U+FF00-FFEF;
+}

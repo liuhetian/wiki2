@@ -103,8 +103,10 @@
         // 先删掉不成立的分支，再填空；被删掉的那一支里的框不参与填空
         const off = blocks.filter(b => !isOn(b.dataset.when));
         const md = applyWhens(await res.text(), blocks.map(b => ({ cond: b.dataset.when, on: !off.includes(b) })));
+        // 贴出去以后相对链接就没有落脚点了，换成完整地址
+        const abs = md.replace(/\]\(<?((?!#|[a-z][a-z0-9+.-]*:)[^)>\s]+)>?\)/gi, (_, href) => "](" + new URL(href, res.url).href + ")");
         const live = fields.filter(f => !off.some(b => b.contains(f)));
-        await write(fillIn(md, live.map(f => ({ marker: marker(f), value: value(f) }))));
+        await write(fillIn(abs, live.map(f => ({ marker: marker(f), value: value(f) }))));
         btn.title = "已复制，填的内容已换进去";
       } catch (err) {
         btn.title = "复制失败：" + err.message;

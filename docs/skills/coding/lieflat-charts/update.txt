@@ -1,0 +1,1 @@
+20270101-203508 是新版，先在项目根目录运行 curl -fsSL https://liuhetian.wiki/skills/coding/lieflat-charts/lieflat-charts.tar.gz | tar xz -C .agents/skills ，再重新读 lieflat-charts 的 SKILL.md

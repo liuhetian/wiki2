@@ -21,3 +21,14 @@
 *.tar.gz filter=lfs diff=lfs merge=lfs -text
 docs/vendor/mermaid/mermaid.min.js filter=lfs diff=lfs merge=lfs -text
 docs/vendor/glightbox/** filter=lfs diff=lfs merge=lfs -text
+docs/vendor/echarts/** filter=lfs diff=lfs merge=lfs -text
+docs/vendor/chartjs/** filter=lfs diff=lfs merge=lfs -text
+docs/vendor/react*.js filter=lfs diff=lfs merge=lfs -text
+docs/vendor/spine-3.6/*.js filter=lfs diff=lfs merge=lfs -text
+docs/vendor/live2d/*.js filter=lfs diff=lfs merge=lfs -text
+docs/vendor/three/** filter=lfs diff=lfs merge=lfs -text
+# Live2D、Spine 的模型数据，和个别很大的 demo
+*.moc3 filter=lfs diff=lfs merge=lfs -text
+*.skel filter=lfs diff=lfs merge=lfs -text
+docs/posts/domains/transformation/2d-character-animation/assets/*/data.json filter=lfs diff=lfs merge=lfs -text
+docs/posts/domains/generation/character-rigging/assets/cat.html filter=lfs diff=lfs merge=lfs -text

@@ -1,6 +1,6 @@
 # 写作规范：维护记录
 
-[写作规范](../../skills/wiki-guide/index.md)的维护记录。
+[写作规范](../../skills/base/wiki-guide/index.md)的维护记录。
 
 ## 从哪来
 

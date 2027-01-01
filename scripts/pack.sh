@@ -15,7 +15,7 @@ for n in "$@"; do
   d=$(find docs -type d -name "$n" -not -path '*/assets/*')
   [ -f "$d/index.md" ] || { echo "$n：没找到唯一的 skill 目录" >&2; exit 1; }
   # skill 里不留填空：装到本地没人填。带填空的 prompt 放 docs/bookmarks/prompts/
-  if grep -rnE --include='*.md' '<(input|textarea|select)\b' "$d" >&2; then echo "$n：上面这些地方有填空，skill 里不能有" >&2; exit 1; fi
+  if find "$d" -name '*.md' -exec awk '/^[[:space:]]*(```|~~~)/{f=!f; next} !f{l=$0; gsub(/`[^`]*`/, "", l); if (l ~ /<(input|textarea|select)([[:space:]]+[a-z-]+=|>)/) {print FILENAME ":" FNR ": " $0; bad=1}} END{exit !bad}' {} + >&2; then echo "$n：上面这些地方有填空，skill 里不能有" >&2; exit 1; fi
   url=$site${d#docs/}
   tar -ch --exclude='.*' --exclude='__pycache__' --exclude='*.pyc' --exclude="$n/$n.tar.gz" -C "$d/.." "$n" | tar x -C "$tmp"
   s=$tmp/$n

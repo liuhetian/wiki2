@@ -1,0 +1,1 @@
+20270101-203507 是新版，先在项目根目录运行 curl -fsSL https://liuhetian.wiki/skills/media/anidoodle/anidoodle.tar.gz | tar xz -C .agents/skills ，再重新读 anidoodle 的 SKILL.md
