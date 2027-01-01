@@ -61,6 +61,8 @@ def main():
         # 续证书前先验密钥：长度对不对，能不能读这个域名的解析记录。不显示密钥本身
         sid, key = env["COS_SECRET_ID"], env["COS_SECRET_KEY"]
         print(f"SecretId 长度 {len(sid)}（应为 36），SecretKey 长度 {len(key)}（应为 32）")
+        if not sid or not key:
+            raise SystemExit("有一个密钥是空的：仓库的 Actions 密钥里要有 TENCENT_SECRET_ID 和 TENCENT_SECRET_KEY 两个，名字一个字母都不能差")
         if sid != sid.strip() or key != key.strip() or "=" in sid or "=" in key:
             raise SystemExit("密钥里混进了空白或等号：只填等号后面的那一串，前后不要有空格和换行")
         cdn(env, "DescribeRecordList", {"Domain": domain, "Limit": 1}, service="dnspod", version="2021-03-23")
