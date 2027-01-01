@@ -1,0 +1,54 @@
+/* mermaid 的风格：黑线白底的节点，外面一张粗黑边、硬阴影的白卡片。只给有图的页面引入（见 overrides/main.html）。
+   图画在 closed shadow root 里，外面的 CSS 进不去，能改的只有两处：
+   一是主题留的 --md-mermaid-* 变量（它定义在 :root > * 上，必须用同一个选择器才盖得过）；
+   二是外层的 div.mermaid。单张图的节点样式写在图源码的 classDef 里。 */
+:root > * {
+  --md-mermaid-font-family: var(--md-text-font-family), sans-serif;
+  --md-mermaid-edge-color: #262626;
+  --md-mermaid-node-bg-color: #ffffff;
+  --md-mermaid-node-fg-color: #262626;
+  --md-mermaid-label-bg-color: #ffffff;
+  --md-mermaid-label-fg-color: #262626;
+  --md-mermaid-sequence-actor-bg-color: #ffffff;
+  --md-mermaid-sequence-actor-border-color: #262626;
+  --md-mermaid-sequence-actor-fg-color: #262626;
+  --md-mermaid-sequence-actor-line-color: #d9d9d9;
+  --md-mermaid-sequence-number-bg-color: #262626;
+  --md-mermaid-sequence-number-fg-color: #ffffff;
+  --md-mermaid-sequence-note-bg-color: #f0f0f0;
+  --md-mermaid-sequence-note-border-color: #d9d9d9;
+  --md-mermaid-sequence-note-fg-color: #262626;
+}
+/* 右、下留 margin 给硬阴影，否则被内容列裁掉 */
+.md-typeset .mermaid {
+  background: #ffffff;
+  border: 2px solid #262626;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #262626;
+  padding: 1.6em 1em;
+  margin: 1.8em 8px 2em 0;
+}
+
+/* 点图放大（zoom.js）：遮罩铺满屏幕；图适应屏幕宽度，不用左右滚，太高时上下滚。mermaid 自己会把图限制在原本的尺寸以内。
+   居中：遮罩竖着排，卡片上下的 margin 写 auto，比屏幕矮时上下居中、比屏幕高时照常从顶上滚；
+   卡片自己是横排的弹性盒，里面那张图（在 shadow root 里，但排版归卡片管）左右居中。 */
+.md-typeset .mermaid { cursor: zoom-in; }
+.mermaid-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: auto;
+  padding: 24px;
+  background: rgba(250, 250, 250, .97);
+  cursor: zoom-out;
+  display: flex;
+  flex-direction: column;
+}
+.mermaid-zoom.md-typeset .mermaid {
+  margin: auto 8px auto 0;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-out;
+}

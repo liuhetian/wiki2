@@ -1,0 +1,143 @@
+[project]
+site_url = "https://www.example.com/"
+site_name = "Wiki"
+site_description = "同一份 markdown 发布两次：人看网页，AI 读 Markdown 副本。任何页面 /foo/ 的副本都在 /foo/index.md，副本里的相对链接直接可跟。"
+# site_description = "Your project description"
+# site_author = "Your name"
+
+# copyright = "Copyright &copy; 2026 Your name"
+
+# repo_url = "https://github.com/user/repo"
+# repo_name = "user/repo"
+# edit_uri = "edit/main/docs/"
+
+
+# extra_css = ["stylesheets/extra.css"]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+custom_dir = "overrides"
+# 不从 Google Fonts 加载字体（境内常超时），用系统字体
+font = false
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "zh"
+features = [
+  "navigation.tabs",
+  # 每页只带看得见的那部分导航；不开的话整棵导航嵌进每一页，文章多了页面大半是导航
+  "navigation.prune",
+  "content.action.copy",
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  # "navigation.tabs",
+  # "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  # "toc.follow",
+  # "toc.integrate",
+]
+
+# logo = "assets/logo.png"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/github"
+# link = "https://github.com/user/repo"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/mastodon"
+# link = "https://fosstodon.org/@user"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# 把别的文件引进正文：--8<-- "路径"。路径先按 docs/ 找，再按项目根找；找不到就报错，不悄悄留空
+pymdownx.snippets.base_path = ["docs", "."]
+pymdownx.snippets.check_paths = true
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+
+# 给 AI 的那一面：每页出一份 Markdown 副本（/foo/ 的副本在 /foo/index.md）、全站清单 llms.txt、
+# 页头的发现链接，标题旁的复制按钮由上面的 content.action.copy 打开。
+# base_url 写 "/" 让副本里的链接保持相对，不把域名写死。
+# 副本内容在转换前经过 pre.py，要控制 AI 读到什么就改它。
+[project.plugins.llmstxt]
+base_url = "/"
+preprocess = "pre.py"
+sections = { "页面" = ["**"] }
+
+# 顶部标签和侧栏按目录自动生成，不手写 nav；这一项让目录在导航里显示它 index.md 的标题，而不是英文目录名。
+[project.plugins.mkdocs-nav-weight]
+section_renamed = true
+
+# 点图片放大，左右翻同页的其他图。套了链接的图点了照旧跳转。本地文件由 overrides/main.html 引入。
+[project.plugins.glightbox]
+
+# 压掉 HTML 里的空白。navigation.prune 剪掉的导航项会留下空白，不压的话增删一篇文章，
+# 全站每页的字节都变，部署时要全部重传。pre、code 里的原文不动。
+[project.plugins.minify]
+minify_html = true

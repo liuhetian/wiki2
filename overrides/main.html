@@ -1,0 +1,49 @@
+{# 两件事。
+   一、入口 frontmatter 写了 bundle（整包）的，标题下放安装命令：怎么取文件是网站的事，不写进正文。
+   二、点图放大（glightbox 插件）用本地文件：主题见到 a.glightbox 且 GLightbox 没定义时会去国外 CDN 拉，
+       这里只给有图的页面先引入 vendor/glightbox/ 里的那份（3.3.1），它就不出网了。
+   四、mermaid 同理：主题见到 .mermaid 且 mermaid 没定义时去国外 CDN 拉，这里只给有图的页面引入本地那份和它的样式，外加点图放大的 zoom.js。
+   五、填空：正文里有输入框的页面才引入 vendor/fill.js，复制时把读者填的值换进去。
+   三、私密内容：正文里链到 .age 文件的页面才引入 vendor/age-init.js，它把链接换成一把锁，点开输口令解锁。 #}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and 'class="glightbox"' in page.content %}
+    <link rel="stylesheet" href="{{ 'vendor/glightbox/glightbox.min.css' | url }}">
+  {% endif %}
+  {% if page and 'class="mermaid"' in page.content %}
+    <link rel="stylesheet" href="{{ 'vendor/mermaid/mermaid.css' | url }}">
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta and page.meta.bundle %}
+    {% set body %}{{ super() }}{% endset %}
+    {% set name = page.meta.bundle | replace(".tar.gz", "") %}
+    {% set get %}
+      <p>装到当前项目，在项目根目录运行：</p>
+      <pre><code>mkdir -p .agents/skills .claude/skills &amp;&amp; curl -fsSL {{ page.canonical_url }}{{ page.meta.bundle }} | tar xz -C .agents/skills &amp;&amp; ln -sfn ../../.agents/skills/{{ name }} .claude/skills/{{ name }}</code></pre>
+    {% endset %}
+    {{ body | replace("</h1>", "</h1>" ~ get) | safe }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if page and 'class="glightbox"' in page.content %}
+    <script src="{{ 'vendor/glightbox/glightbox.min.js' | url }}"></script>
+  {% endif %}
+  {% if page and 'class="mermaid"' in page.content %}
+    <script src="{{ 'vendor/mermaid/mermaid.min.js' | url }}"></script>
+    <script src="{{ 'vendor/mermaid/zoom.js' | url }}"></script>
+  {% endif %}
+  {% if page and ('<input' in page.content or '<textarea' in page.content or '<select' in page.content) %}
+    <script src="{{ 'vendor/fill.js' | url }}"></script>
+  {% endif %}
+  {% if page and '.age"' in page.content %}
+    <script src="{{ 'vendor/age-init.js' | url }}"></script>
+  {% endif %}
+{% endblock %}
