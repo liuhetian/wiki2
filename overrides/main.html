@@ -43,7 +43,7 @@
   {% if page and ('<input' in page.content or '<textarea' in page.content or '<select' in page.content) %}
     <script src="{{ 'vendor/fill.js' | url }}"></script>
   {% endif %}
-  {% if page and '.age"' in page.content %}
+  {% if page and ('.age"' in page.content or '.age#' in page.content) %}
     <script src="{{ 'vendor/age-init.js' | url }}"></script>
   {% endif %}
 {% endblock %}

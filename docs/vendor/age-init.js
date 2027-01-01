@@ -1,4 +1,5 @@
 // 私密内容：正文里链到一个 .age 文件（age 加密的文本），这里把链接换成一把锁，点开输口令，就地显示内容。
+// 链接写成 文件.age#名字 时只取文件里「名字：值」那一行的值，显示在句子里；一个文件可以放好几项，各处各取一项。
 // 密文不在页面里，给 AI 的副本里只有那个链接。没有这种链接的页面不引入本文件（见 overrides/main.html）。
 // 解锁框认两种输入：AGE-SECRET-KEY-1… 开头的当私钥直接用；其他当口令，先解开下面那把用口令锁住的私钥。
 // 解开的私钥记在 sessionStorage：同一个标签页里翻到别的页面自动解开，关掉标签页就忘。
@@ -17,7 +18,8 @@ t9bv/SyWYfWjvJLnzJBPP4vXJmt9vB/iGszFYKNByWwqNsdK4sLgs7fJg76YLMb7
 pw0glpBLtnv1PHQt20HEreCWRSzNYaROwcnNt4BmLDv+xYoNEGWdfBmjrXjFPLYS
 1mb9Gb5L8GZEAo6Gj4RdAZns0RBgW6iLOmfVKYiPdx9xX7o=
 -----END AGE ENCRYPTED FILE-----`;
-  const items = [];                                       // { el, url, done }
+  const items = [];                                       // { el, url, field, done }
+  const files = new Map();                                // 文件地址 → 解开的全文，一个文件只取一次、解一次
   let dialog = null;
 
   function loadCore() {
@@ -40,13 +42,22 @@ pw0glpBLtnv1PHQt20HEreCWRSzNYaROwcnNt4BmLDv+xYoNEGWdfBmjrXjFPLYS
 
   async function revealAll(identityStr) {
     const identity = AgeCore.parseIdentity(identityStr);
+    const open = async url => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("取不到密文文件（" + res.status + "）");
+      const { plaintext } = await AgeCore.ageDecrypt(AgeCore.dearmor(await res.text()), { identity });
+      return new TextDecoder("utf-8", { fatal: true }).decode(plaintext).replace(/\n$/, "");
+    };
     for (const it of items) {
       if (it.done) continue;
       try {
-        const res = await fetch(it.url);
-        if (!res.ok) throw new Error("取不到密文文件（" + res.status + "）");
-        const { plaintext } = await AgeCore.ageDecrypt(AgeCore.dearmor(await res.text()), { identity });
-        const text = new TextDecoder("utf-8", { fatal: true }).decode(plaintext).replace(/\n$/, "");
+        if (!files.has(it.url)) files.set(it.url, open(it.url));
+        let text = await files.get(it.url);
+        if (it.field) {
+          const line = text.split("\n").find(l => l.startsWith(it.field + "：") || l.startsWith(it.field + ":"));
+          if (line === undefined) throw new Error("文件里没有「" + it.field + "」这一项");
+          text = line.slice(it.field.length + 1).trim();
+        }
         const out = document.createElement("code");
         out.className = "age-open" + (text.includes("\n") ? " age-open--block" : "");
         out.textContent = text;
@@ -99,7 +110,11 @@ pw0glpBLtnv1PHQt20HEreCWRSzNYaROwcnNt4BmLDv+xYoNEGWdfBmjrXjFPLYS
   }
 
   function init() {
-    document.querySelectorAll('.md-typeset a[href$=".age"]').forEach(a => {
+    document.querySelectorAll('.md-typeset a[href*=".age"]').forEach(a => {
+      const u = new URL(a.href);
+      if (!u.pathname.endsWith(".age")) return;
+      const field = decodeURIComponent(u.hash.slice(1));
+      u.hash = "";
       const el = document.createElement("span");
       el.className = "age-lock";
       el.textContent = "🔒 " + a.textContent.trim();
@@ -108,7 +123,7 @@ pw0glpBLtnv1PHQt20HEreCWRSzNYaROwcnNt4BmLDv+xYoNEGWdfBmjrXjFPLYS
       el.tabIndex = 0;
       el.addEventListener("click", ask);
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ask(); } });
-      items.push({ el, url: a.href });
+      items.push({ el, url: u.href, field });
       a.replaceWith(el);
     });
     if (!items.length) return;

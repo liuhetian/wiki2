@@ -10,7 +10,7 @@ weight: 20
 
 很多人一起发帖的地方，回去翻总能找到新东西。
 
-- [linux.do](https://linux.do/) —— 中文的 AI 和开发者论坛，有讲原理的帖子、prompt 合集、配色和画风、工具和项目；[账号和密码](linuxdo.age)
+- [linux.do](https://linux.do/) —— 中文的 AI 和开发者论坛，有讲原理的帖子、prompt 合集、配色和画风、工具和项目；账号 [查看](linuxdo.age#账号)，密码 [查看](linuxdo.age#密码)
 
 ## 人
 
@@ -34,11 +34,11 @@ weight: 20
 
 拿来就用的站，用完就走。
 
-- [HeroSMS](https://hero-sms.com/cn) —— 接码平台：临时租一个手机号收验证短信，注册要手机验证、又不想用自己号码时用；[账号和密码](herosms.age)
+- [HeroSMS](https://hero-sms.com/cn) —— 接码平台：临时租一个手机号收验证短信，注册要手机验证、又不想用自己号码时用；账号 [查看](herosms.age#账号)，密码 [查看](herosms.age#密码)
 - [zhanghaoya.com](https://www.zhanghaoya.com/) —— 账号商城：卖各种平台的现成账号，不想自己注册时来买；还没注册账号
 - [歌曲宝](https://www.gequbao.com/) —— 下载歌曲：按歌名或歌手搜，直接下成音频文件
-- [SakuraFrp](https://www.natfrp.com/user/) —— 内网穿透：把本机或内网的端口映射到公网，有免费节点；链接是管理隧道的用户中心；[账号和密码](sakurafrp.age)
-- [TikHub](https://user.tikhub.io/dashboard/api-marketplace) —— 社交平台数据 API：抖音、小红书、公众号、YouTube 等平台的正文、作者、统计、字幕和媒体直链，按次计费；链接是控制台的接口市场；[账号和密码](tikhub.age)
-- [nov.xiaohansc.com](https://nov.xiaohansc.com/) —— 番茄小说下载：要某本小说的全文时来这里；[账号和密码](xiaohansc.age)
-- [Pockyt Shop](https://shop.pockyt.io/) —— 礼品卡商店：卖 App Store、亚马逊礼品卡，打折价、发货快；[账号和密码](pockyt.age)
+- [SakuraFrp](https://www.natfrp.com/user/) —— 内网穿透：把本机或内网的端口映射到公网，有免费节点；链接是管理隧道的用户中心；账号 [查看](sakurafrp.age#账号)，密码 [查看](sakurafrp.age#密码)
+- [TikHub](https://user.tikhub.io/dashboard/api-marketplace) —— 社交平台数据 API：抖音、小红书、公众号、YouTube 等平台的正文、作者、统计、字幕和媒体直链，按次计费；链接是控制台的接口市场；账号 [查看](tikhub.age#账号)，密码 [查看](tikhub.age#密码)
+- [nov.xiaohansc.com](https://nov.xiaohansc.com/) —— 番茄小说下载：要某本小说的全文时来这里；账号 [查看](xiaohansc.age#账号)，密码 [查看](xiaohansc.age#密码)
+- [Pockyt Shop](https://shop.pockyt.io/) —— 礼品卡商店：卖 App Store、亚马逊礼品卡，打折价、发货快；账号 [查看](pockyt.age#账号)，密码 [查看](pockyt.age#密码)
 - [soundcn](https://soundcn.xyz/) —— UI 音效库：700 多条点击、通知、转场、游戏短音效，网页上试听，一条 `npx shadcn add @soundcn/<音效名>` 装进 React 项目。多数是 CC0 素材，魔兽世界那 110 条只能非商用
