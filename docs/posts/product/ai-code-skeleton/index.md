@@ -130,7 +130,7 @@ async def foo(kind: Kind, primary: UploadFile, ...) -> PipelineSubmitOut:
 ??? abstract "骨架仓库的 CLAUDE.md 全文"
 
     ```markdown
-    --8<-- "posts/product/ai-code-skeleton/assets/skeleton-claude.md"
+    --8<-- "posts/product/ai-code-skeleton/assets/skeleton-claude.txt"
     ```
 
 

@@ -52,8 +52,8 @@ bundle: dashboard.tar.gz
 
 动工前值得通读的两份系统级契约（本目录唯二留档的蓝本原文 —— 它们跨所有形状，切不进任何单篇文章）：
 
-- [`PATTERNS.md`](assets/open-dashboard/PATTERNS.md) —— 36 形状总目录 + 共享不变量的完整表述，施工前扫一遍建全貌
-- [`backends/CONTRACT.md`](assets/open-dashboard/backends/CONTRACT.md) —— 前后端线协议。本目录的 demo 全是内存态，把形状接上真后端时，这份契约是唯一依据
+- [`PATTERNS.md`](reference/patterns.md) —— 36 形状总目录 + 共享不变量的完整表述，施工前扫一遍建全貌
+- [`backends/CONTRACT.md`](reference/contract.md) —— 前后端线协议。本目录的 demo 全是内存态，把形状接上真后端时，这份契约是唯一依据
 
 !!! note "demo 与真实版的差距，是刻意的"
     本目录的 demo 全部**内存状态、免构建**（React 18 UMD + `htm`，运行时在全站共享的 `/vendor/`，样式共用 [`assets/demo.css`](assets/demo.css)），把形状的交互契约演示到位；真实项目里，数据换成 `Repository` 适配器、列表状态进 URL、鉴权走服务端 —— 各篇「规矩」一节都标了替换点。
