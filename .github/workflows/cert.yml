@@ -1,0 +1,60 @@
+# 自动续 HTTPS 证书，不依赖任何一台自己的机器。
+# 每周一、周四各看一次线上的证书：剩余时间不到有效期的三分之一才重签，签好推给 CDN。
+# 一周两次是给失败留余地：这次没成，过三天再来；每次失败 GitHub 都会发邮件。
+# 也可以在 Actions 页面手动点 Run workflow，勾上 force 就不管还剩多少天、立刻重签。
+# 要在仓库的 Settings → Secrets and variables → Actions 里放两个密钥：TENCENT_SECRET_ID、TENCENT_SECRET_KEY，
+# 是子账号 wiki2-cert 的，它只能改这个域名的解析记录、只能更新这两个 CDN 域名的配置。
+name: 续证书
+
+on:
+  schedule:
+    - cron: "17 3 * * 1,4"   # UTC，北京时间周一、周四 11:17
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 不管还剩多少天，立刻重签
+        type: boolean
+        default: false
+
+env:
+  DOMAIN: liuhetian.wiki
+  ALIASES: www.liuhetian.wiki
+
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 看线上的证书还剩多少天
+        id: left
+        run: |
+          dates=$(echo | openssl s_client -connect "$DOMAIN:443" -servername "$DOMAIN" 2>/dev/null | openssl x509 -noout -startdate -enddate)
+          start=$(date -d "$(echo "$dates" | sed -n 's/notBefore=//p')" +%s)
+          end=$(date -d "$(echo "$dates" | sed -n 's/notAfter=//p')" +%s)
+          total=$(( (end - start) / 86400 )); left=$(( (end - $(date +%s)) / 86400 ))
+          echo "有效期 $total 天，还剩 $left 天"
+          if [ "${{ inputs.force }}" = "true" ] || [ $(( left * 3 )) -lt "$total" ]; then echo "renew=yes" >> "$GITHUB_OUTPUT"; else echo "还早，这次不签"; fi
+
+      - name: 签发
+        if: steps.left.outputs.renew == 'yes'
+        env:
+          Tencent_SecretId: ${{ secrets.TENCENT_SECRET_ID }}
+          Tencent_SecretKey: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          git clone -q --depth 1 --branch v3.1.4 https://github.com/acmesh-official/acme.sh.git /tmp/acme.sh
+          args="-d $DOMAIN"; for a in $ALIASES; do args="$args -d $a"; done
+          ok=
+          for i in 1 2 3; do
+            if /tmp/acme.sh/acme.sh --home /tmp/acme --issue --server letsencrypt --dns dns_tencent $args --keylength ec-256; then ok=1; break; fi
+            echo "::warning::第 $i 次签发失败"
+            sleep 60
+          done
+          [ -n "$ok" ] || { echo "::error::三次签发都失败"; exit 1; }
+
+      - name: 推给 CDN
+        if: steps.left.outputs.renew == 'yes'
+        run: |
+          umask 077
+          printf 'COS_DOMAIN=%s\nCDN_ALIASES=%s\nCOS_SECRET_ID=%s\nCOS_SECRET_KEY=%s\n' "$DOMAIN" "$ALIASES" "${{ secrets.TENCENT_SECRET_ID }}" "${{ secrets.TENCENT_SECRET_KEY }}" > .env
+          python3 scripts/cdn.py cert "/tmp/acme/${DOMAIN}_ecc/fullchain.cer" "/tmp/acme/${DOMAIN}_ecc/${DOMAIN}.key"
