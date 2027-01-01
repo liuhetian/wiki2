@@ -45,6 +45,6 @@ description: "Rapier 物理绳链 + meshline 绳带 + 反投影拖拽的挂绳�
 
 - [运行入口](assets/vercel-lanyard-demo/index.html) —— 自包含单页，逻辑未压缩
 - [vendor 打包脚本存档](assets/vercel-lanyard-demo/build-vendor.mjs) —— esbuild 把 fiber/drei/rapier/meshline 打成 external 化 ESM 的配方；drei 需要新导出时在 stdin 入口加名字重跑
-- 运行时库真身在全站共享 [`/vendor/react-esm/`](https://wiki.liuhetian.work/skills/wiki-guide/reference/components.md#iframe-demo)（react 19 ESM 五件套）与 `/vendor/r3f/`（fiber / drei-slim / rapier / meshline）
+- 运行时库真身在全站共享 `/vendor/react-esm/`（react 19 ESM 五件套）与 `/vendor/r3f/`（fiber / drei-slim / rapier / meshline）
 
 [^building-an-interactive-3d-event]: [Building an interactive 3D event badge with React Three Fiber](https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber)，2026-08-17 读。

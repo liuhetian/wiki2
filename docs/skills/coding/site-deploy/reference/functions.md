@@ -4,7 +4,7 @@ description: "在 Makers 的边缘函数里写后端前读：静态文件由平�
 
 # 边缘函数的限制
 
-都是线上实测出来的，本地和测试里复现不了。实测于 2026-11，平台构建用的 edgeone CLI 是 1.7.2。活例：[牛牛便利贴](https://wiki.liuhetian.work/projects/clipboard/dev.md)。
+都是线上实测出来的，本地和测试里复现不了。实测于 2026-11，平台构建用的 edgeone CLI 是 1.7.2。活例：[牛牛便利贴](../../../../projects/clipboard.md)。
 
 ## 请求怎么走
 

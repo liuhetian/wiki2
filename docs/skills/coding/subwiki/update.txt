@@ -1,1 +1,1 @@
-20270101-201648 是新版，先在项目根目录运行 curl -fsSL https://liuhetian.wiki/skills/coding/subwiki/subwiki.tar.gz | tar xz -C .agents/skills ，再重新读 subwiki 的 SKILL.md
+20270101-231714 是新版，先在项目根目录运行 curl -fsSL https://liuhetian.wiki/skills/coding/subwiki/subwiki.tar.gz | tar xz -C .agents/skills ，再重新读 subwiki 的 SKILL.md

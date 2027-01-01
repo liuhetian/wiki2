@@ -6,7 +6,7 @@ bundle: subwiki.tar.gz
 
 # 文档开发法
 
-自己开发的项目，文档写在仓库的 `docs/` 里、跟着代码一起维护；需要对外提供人机双读时，再由项目服务挂成 wiki 站点。活例：[牛牛便利贴](https://wiki.liuhetian.work/projects/clipboard/index.md)。
+自己开发的项目，文档写在仓库的 `docs/` 里、跟着代码一起维护；需要对外提供人机双读时，再由项目服务挂成 wiki 站点。活例：[牛牛便利贴](../../../projects/clipboard.md)。
 
 ## 按需阅读
 
@@ -28,7 +28,7 @@ bundle: subwiki.tar.gz
 - **写相对 `.md` 链接**：写 `../concepts/numbers.md`，不写目录形式（目录形式 AI 拿到 HTML）
 - **不链出 `docs/`**：整个目录会被拷走，外部相对链接都会失效
 - **链回入口要标源**：有子页链回 `index.md` 时，入口 frontmatter 写 `copy_source: true`
-- **只用 Material 标准语法**：折叠、选项卡、提示框、代码注解、表格、脚注、mermaid；不用主 wiki 的[自研组件](https://wiki.liuhetian.work/skills/wiki-guide/reference/components.md)
+- **只用 Material 标准语法**：折叠、选项卡、提示框、代码注解、表格、脚注、mermaid；不用主 wiki 的自研组件
 - **避开保留名**：`reference`、`assets`、`scripts` 不当 `.md` 文件名，免得撞同级目录网址
 - **守写作规范三节**：文风、description、标准语法照[本 wiki 写作规范](../../base/wiki-guide/index.md)
 

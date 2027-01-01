@@ -96,7 +96,7 @@ python3 scripts/prepare_note.py <文件夹>
 5. `## 拿来怎么用`：迁移到自己场景的一两条做法和前提
 6. `## 来源、覆盖与局限`：写法同上
 
-活例：[五张牌魔术](https://wiki.liuhetian.work/notes/probability/five-card-trick.md)，6 分半的抖音科普；内容是一道题，所以最后按 notes 的题目骨架写成智力题。
+活例：五张牌魔术，6 分半的抖音科普；内容是一道题，所以最后按 notes 的题目骨架写成智力题。
 
 写作标准：
 
